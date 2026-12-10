@@ -3,28 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://ctg-api.mikuan.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CTG · Your Discord status, live</title>
-<meta name="description" content="CTG follows your games nonstop and shows your Discord friends where you're at: rank, champion, map, time left in the raid. Over 1,000 games recognized, with nothing to do.">
+<meta name="description" content="CTG shows your Discord friends where you're at: rank, champion, map, time left in the raid. Over 1,000 games recognized, free, with nothing to do.">
 <meta name="theme-color" content="#050506">
-<!-- Une fois en ligne : mettre l'adresse complète du site dans og:image (ex. https://.../assets/og-image.png), sinon Discord n'affiche pas l'image d'aperçu. -->
+<link rel="canonical" href="https://mikuann.github.io/ctg/en/">
+<link rel="alternate" hreflang="fr" href="https://mikuann.github.io/ctg/">
+<link rel="alternate" hreflang="en" href="https://mikuann.github.io/ctg/en/">
+<link rel="alternate" hreflang="es" href="https://mikuann.github.io/ctg/es/">
+<link rel="alternate" hreflang="de" href="https://mikuann.github.io/ctg/de/">
+<link rel="alternate" hreflang="pt" href="https://mikuann.github.io/ctg/pt/">
+<link rel="alternate" hreflang="x-default" href="https://mikuann.github.io/ctg/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="CTG">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://mikuann.github.io/ctg/en/">
 <meta property="og:title" content="CTG · Constant Tracking Games">
 <meta property="og:description" content="Your Discord status, live: rank, champion, map, time left in the raid. Over 1,000 games recognized, with nothing to do.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image" content="https://mikuann.github.io/ctg/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CTG · Constant Tracking Games">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="../assets/ctg-mark.svg">
+<link rel="preconnect" href="https://cdn.discordapp.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
-<link rel="alternate" hreflang="fr" href="../index.html">
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="es" href="../es/index.html">
-<link rel="alternate" hreflang="de" href="../de/index.html">
-<link rel="alternate" hreflang="pt" href="../pt/index.html">
+<noscript><style>.reveal{opacity:1;transform:none}.marquee{display:none}</style></noscript>
 </head>
 <body>
 
@@ -33,7 +42,7 @@
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index.html" aria-label="CTG, home">
-      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="96" height="49">
+      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 192w, ../assets/ctg-logo@2x.png 384w" sizes="96px" alt="CTG" width="96" height="49">
     </a>
     <nav class="nav" id="nav" aria-label="Menu">
       <a href="#comment">How it works</a>
@@ -44,7 +53,7 @@
       <a href="guide.html">Discord help</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../index.html" hreflang="fr" lang="fr">Français</a><a href="index.html" aria-current="true" hreflang="en" lang="en">English</a><a href="../es/index.html" hreflang="es" lang="es">Español</a><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/index.html" hreflang="pt" lang="pt">Português</a></div></details>
+    <details class="lang"><summary aria-label="EN, change language">EN</summary><div class="lang-menu"><a href="../index.html" hreflang="fr" lang="fr">Français</a><a href="index.html" aria-current="true" hreflang="en" lang="en">English</a><a href="../es/index.html" hreflang="es" lang="es">Español</a><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/index.html" hreflang="pt" lang="pt">Português</a></div></details>
     <button class="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <a class="btn btn-sm" href="#telecharger">Download</a>
   </div>
@@ -67,7 +76,7 @@
           <a class="btn btn-ghost" href="jeux.html">See the games</a>
         </div>
         <ul class="trust">
-          <li>Free</li><li>Account optional</li><li>Everything stays on your PC</li><li>5 languages</li>
+          <li>Free</li><li>Account optional</li><li>Without an account, nothing is sent to CTG</li><li>5 languages</li>
         </ul>
       </div>
 
@@ -81,13 +90,11 @@
           <g transform="rotate(-14 500 300)">
             <ellipse class="ring" id="orbit-path" cx="500" cy="300" rx="470" ry="150"/>
             <ellipse class="ring ring-2" cx="500" cy="300" rx="400" ry="118"/>
-            <circle class="sat" r="7">
-              <animateMotion dur="14s" repeatCount="indefinite" path="M970,300 A470,150 0 1,1 30,300 A470,150 0 1,1 970,300"/>
-            </circle>
           </g>
         </svg>
+        <div class="orbit orbit-sat" aria-hidden="true"><div class="sat-x"><div class="sat-y"><i class="sat"></i></div></div></div>
         <div class="tilt" id="tilt">
-          <div class="dc-profile" id="hero-card" aria-live="polite">
+          <div class="dc-profile" id="hero-card">
             <div class="dc-banner"></div>
             <div class="dc-head">
               <div class="dc-avatar" aria-hidden="true"><img src="../assets/ctg-mark.svg" alt=""><i class="dc-status"></i></div>
@@ -108,12 +115,12 @@
                 </div>
               </div>
             </div>
-            <div class="dc-dots" role="tablist" aria-label="Status examples">
-              <button type="button" role="tab" aria-label="League of Legends" data-hero="0"></button>
-              <button type="button" role="tab" aria-label="VALORANT" data-hero="1"></button>
-              <button type="button" role="tab" aria-label="Counter-Strike 2" data-hero="2"></button>
-              <button type="button" role="tab" aria-label="VRChat" data-hero="3"></button>
-              <button type="button" role="tab" aria-label="ARC Raiders" data-hero="4"></button>
+            <div class="dc-dots" role="group" aria-label="Status examples">
+              <button type="button" aria-pressed="false" aria-label="League of Legends" data-hero="0"></button>
+              <button type="button" aria-pressed="false" aria-label="VALORANT" data-hero="1"></button>
+              <button type="button" aria-pressed="false" aria-label="Counter-Strike 2" data-hero="2"></button>
+              <button type="button" aria-pressed="false" aria-label="VRChat" data-hero="3"></button>
+              <button type="button" aria-pressed="true" aria-label="ARC Raiders" data-hero="4"></button>
             </div>
           </div>
           <div class="feed" aria-hidden="true">
@@ -126,7 +133,7 @@
   </section>
 
   <!-- ============================================ DÉFILÉ -->
-  <div class="marquee" aria-label="Some recognized games">
+  <div class="marquee" aria-hidden="true">
     <div class="marquee-row" id="mq1"></div>
     <div class="marquee-row" id="mq2"></div>
   </div>
@@ -179,7 +186,7 @@
           <div class="bar"><i data-bar="cert"></i></div>
         </article>
         <article class="level" style="--c:var(--cyan)">
-          <p class="level-num" data-count="detail">41</p>
+          <p class="level-num" data-count="detail">73</p>
           <h3><span class="dot" style="--c:var(--cyan)"></span>Detailed tracking</h3>
           <p>Map, character, mode or score, read from the game's files or API.</p>
           <div class="bar"><i data-bar="detail"></i></div>
@@ -191,7 +198,7 @@
           <div class="bar"><i data-bar="screen"></i></div>
         </article>
         <article class="level" style="--c:#7F7988">
-          <p class="level-num" data-count="base">444</p>
+          <p class="level-num" data-count="base">942</p>
           <h3><span class="dot" style="--c:#7F7988"></span>Recognized</h3>
           <p>Name, icon, session length and Steam hours. Plus the game's Steam status, as an option.</p>
           <div class="bar"><i data-bar="base"></i></div>
@@ -226,7 +233,7 @@
           <li><b>The squad</b>: solo, duo or trio</li>
           <li><b>Matchmaking</b>, loading and the raid summary</li>
         </ul>
-        <p class="fine">Only while the game is in the foreground, nothing is recorded, and it can be turned off in Settings.</p>
+        <p class="fine">Only while the game is in the foreground, nothing is recorded, and it can be turned off in Settings. CTG also reads your public Steam mini-profile to know whether you're in Speranza, in queue or in a raid: while the game is running, your Steam ID is sent to Steam every 20 seconds.</p>
       </div>
       <div class="arc-demo reveal" style="--d:120ms">
         <div class="screen" aria-hidden="true">
@@ -240,14 +247,14 @@
           <span class="zone z3" data-l="squad"></span>
           <span class="zone z4" data-l="kit"></span>
         </div>
-        <div class="moments" role="tablist" aria-label="Moments of a raid">
-          <button type="button" role="tab" data-arc="0">In Speranza</button>
-          <button type="button" role="tab" data-arc="1">Matchmaking</button>
-          <button type="button" role="tab" data-arc="2">Loading</button>
-          <button type="button" role="tab" data-arc="3" aria-selected="true">In a raid</button>
-          <button type="button" role="tab" data-arc="4">Return</button>
+        <div class="moments" role="group" aria-label="Moments of a raid">
+          <button type="button" aria-pressed="false" data-arc="0">In Speranza</button>
+          <button type="button" aria-pressed="false" data-arc="1">Matchmaking</button>
+          <button type="button" aria-pressed="false" data-arc="2">Loading</button>
+          <button type="button" aria-pressed="true" data-arc="3">In a raid</button>
+          <button type="button" aria-pressed="false" data-arc="4">Return</button>
         </div>
-        <div class="dc-activity dc-standalone" id="arc-card" aria-live="polite">
+        <div class="dc-activity dc-standalone" id="arc-card">
           <p class="dc-label">Playing</p>
           <div class="dc-row">
             <div class="dc-art"><img class="big" data-icon="arcraiders" alt="" width="84" height="84"><i class="dc-small"></i></div>
@@ -270,12 +277,12 @@
       <div class="style-demo reveal">
         <div class="styles" role="radiogroup" aria-label="Status style">
           <button type="button" role="radio" aria-checked="true" data-style="full"><b>Full</b><span>Every detail</span></button>
-          <button type="button" role="radio" aria-checked="false" data-style="simple"><b>Simple</b><span>One line, one image</span></button>
-          <button type="button" role="radio" aria-checked="false" data-style="discreet"><b>Discreet</b><span>Just "In game"</span></button>
-          <button type="button" role="radio" aria-checked="false" data-style="hidden"><b>Hidden</b><span>Nothing on Discord</span></button>
-          <button type="button" role="radio" aria-checked="false" data-style="custom"><b>Custom</b><span>Your own texts</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="simple"><b>Simple</b><span>One line, one image</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="discreet"><b>Discreet</b><span>Just "In game"</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="hidden"><b>Hidden</b><span>Nothing on Discord</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="custom"><b>Custom</b><span>Your own texts</span></button>
         </div>
-        <div class="dc-activity dc-standalone" id="style-card" aria-live="polite">
+        <div class="dc-activity dc-standalone" id="style-card">
           <p class="dc-label">Playing</p>
           <div class="dc-row">
             <div class="dc-art"><img class="big" data-icon="lol" alt="" width="84" height="84"><i class="dc-small"></i></div>
@@ -344,29 +351,29 @@
       <div class="sec-head reveal">
         <div>
           <p class="eyebrow"><b>05</b> Privacy</p>
-          <h2 class="chrome">Everything happens on your PC</h2>
+          <h2 class="chrome">Your PC first, an account if you want</h2>
         </div>
       </div>
       <div class="cards4">
         <article class="spot pcard reveal">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
           <h3>Account optional</h3>
-          <p>Your status only goes to Discord. The account, which is optional, only keeps your username, your Discord ID and what you choose to share, never the details of your games.</p>
+          <p>Your status only goes to Discord. Without an account, nothing is sent to CTG. With an account, the CTG server keeps your Discord username and ID, your friends, your profile, your bug reports and, only if you share them, your stats (playtime, games played, wins). Never the details of your games. <a href="legal.html#confidentialite">Everything is explained here</a>.</p>
         </article>
         <article class="spot pcard reveal" style="--d:60ms">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           <h3>Screen reading, with limits</h3>
-          <p>Only for games that share nothing, only while they're in the foreground. Nothing leaves your PC.</p>
+          <p>Only for games that share nothing, only while they're in the foreground. Nothing leaves your PC. The screenshots used to prepare new games are an option, off by default from version 3.5.4.</p>
         </article>
         <article class="spot pcard reveal" style="--d:120ms">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
           <h3>Leaves games alone</h3>
-          <p>Nothing injected, no game file changed: CTG reads what games already write or share.</p>
+          <p>Nothing injected, no game file changed: CTG reads what games already write or share. For CS2 and Dota 2, it only adds Valve's small official integration file.</p>
         </article>
         <article class="spot pcard reveal" style="--d:180ms">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
           <h3>One-click pause</h3>
-          <p>"Hide my status" in the icon menu, or a switch per game. Online options are off by default.</p>
+          <p>"Hide my status" in the icon menu, or a switch per game. Shared stats and Steam status are off by default, and the update check (every 6 hours) can be turned off in Settings.</p>
         </article>
       </div>
     </div>
@@ -377,30 +384,31 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="eyebrow"><b>3.3</b> What's new</p>
-          <h2 class="chrome">What's new in version 3.3</h2>
+          <p class="eyebrow"><b>3.5</b> What's new</p>
+          <h2 class="chrome">What's new in version 3.5</h2>
+          <p class="sub">CTG accounts are open, and the app turns purple. The account stays optional: <a href="legal.html#confidentialite">here's what it keeps</a>.</p>
         </div>
       </div>
       <div class="cards4">
         <article class="spot pcard reveal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M12 9h6M12 13h4"></path></svg>
-          <h3>New interface</h3>
-          <p>The home page shows what your friends see, the menu keeps your games close with a filter, and your profile sits at the bottom.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16.5 14.1c2.8-.3 5 1.8 5 4.9"></path></svg>
+          <h3>Accounts and friends</h3>
+          <p>Sign in with your Discord account, only if you want to. Add your friends with their friend code and find their profiles in the app.</p>
         </article>
         <article class="spot pcard reveal" style="--d:60ms">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"></path><path d="M16 5l3.5-1 2.5 15-3.5 1z"></path></svg>
-          <h3>A real library</h3>
-          <p>All <span data-count="total">1051</span> games on one page, with search and filters: certified, several moments, your games.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path><circle cx="8.5" cy="14" r="2"></circle><path d="M13 13h5M13 16.5h3"></path></svg>
+          <h3>A profile that's all yours</h3>
+          <p>Avatar, banner, bio, color and a showcase of your games. The "About" block shows how long you've been a member, your friends and, if you share your stats, your playtime and games tracked.</p>
         </article>
         <article class="spot pcard reveal" style="--d:120ms">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
-          <h3>Settings in each game</h3>
-          <p>KDA, CS, rank: the "Full" style info is set on the LoL, VALORANT or Fortnite page, separately.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
+          <h3>Animated badges</h3>
+          <p>2026 Pioneer, beta tester, hours played…: hover over a badge to see how to get it.</p>
         </article>
         <article class="spot pcard reveal" style="--d:180ms">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
-          <h3>Automatic updates</h3>
-          <p>CTG updates itself when you're not playing. Every version is signed and checked before installing.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="8" width="10" height="12" rx="5"></rect><path d="M9.5 8.5a2.5 2.5 0 0 1 5 0M12 12v8M3 13h4M17 13h4M4.5 7.5l2.8 2.2M19.5 7.5l-2.8 2.2M4.5 19l2.8-1.8M19.5 19l-2.8-1.8"></path></svg>
+          <h3>Bug reports</h3>
+          <p>Report a bug right from the app, without leaving CTG. When the team approves your report, you earn the Helper badge.</p>
         </article>
       </div>
     </div>
@@ -415,7 +423,7 @@
       </g>
     </svg>
     <div class="wrap download-in reveal">
-      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="" width="320" height="162">
+      <img src="../assets/ctg-logo@2x.png" alt="" width="320" height="162" loading="lazy">
       <h2 class="chrome">Ready in a minute</h2>
       <ol class="install">
         <li><b>Download CTG</b> and run it. Its icon appears next to the clock.</li>
@@ -427,9 +435,9 @@
         Download CTG for Windows
       </a>
       <p class="small profile-count" id="profile-count" hidden></p>
-      <p class="small mono">Version 3.5.3 · 1.6 MB · Windows 10 and 11 · .NET 10 runtime</p>
-      <div class="small mono sha"><span>SHA-256 fingerprint</span> <code>030AF5B2C483EA7B11FE0F4CAC20AAD9B585EBB701CCE710CDC43FE9ADFA95D4</code></div>
-      <p class="small">Windows offers to install the .NET 10 runtime on first launch. The app isn't signed yet: if Windows shows a warning, click "More info" then "Run anyway".</p>
+      <p class="small mono">Version 3.5.4 · 1.7 MB · Windows 10 and 11 · .NET 10 runtime</p>
+      <div class="small mono sha"><span>SHA-256 fingerprint</span> <code>0BAFD3C969FC6D4E25006C1E53DF195D9305E5ACFF3508A82545CA73F173B917</code></div>
+      <p class="small">Windows offers to install the .NET 10 runtime on first launch. The app doesn't have a Windows code-signing certificate yet: if Windows shows a warning, click "More info" then "Run anyway".</p>
     </div>
   </section>
 
@@ -443,7 +451,7 @@
       <div class="reveal">
         <details>
           <summary>What is CTG+?</summary>
-          <p>A paid option to put your own buttons under your status, or none. One payment, for life, no subscription. Payment goes through Polar, which handles the invoice and taxes; CTG never sees your card. CTG+ is tied to your Discord account, so it follows you to another PC.</p>
+          <p>A paid option, coming soon, to put your own buttons under your status, or none. One payment, for life, no subscription. When sales open, payment will go through Polar, which will handle the invoice and taxes; CTG will never see your card. CTG+ will be tied to your Discord account, so it will follow you to another PC.</p>
         </details>
         <details>
           <summary>Do my friends need to install CTG?</summary>
@@ -459,7 +467,7 @@
         </details>
         <details>
           <summary>Am I risking anything in my games?</summary>
-          <p>CTG doesn't modify any game and injects nothing. It reads the info games already share on your PC and, for a few games, small areas of the screen, like recording software. No publisher has officially approved it.</p>
+          <p>CTG injects nothing and doesn't modify any game file (for CS2 and Dota 2, it only adds Valve's official integration file). It reads the info games already share on your PC and, for a few games, small areas of the screen, like recording software. For VALORANT, it uses the Riot Client session already open on your PC to ask Riot's servers for your rank and last match, just like the game does; nothing is sent to CTG. No publisher has officially approved it.</p>
         </details>
         <details>
           <summary>What does the "Certified" badge mean?</summary>
@@ -477,18 +485,19 @@
     </div>
   </section>
 
+  <p class="sr-only" id="demo-live" aria-live="polite"></p>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="110" height="56">
+        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 192w, ../assets/ctg-logo@2x.png 384w" sizes="110px" alt="CTG" width="110" height="56" loading="lazy">
         <p>Constant Tracking Games. Always in game, always up to date.</p>
       </div>
-      <div><h4>Product</h4><ul><li><a href="index.html#comment">How it works</a></li><li><a href="index.html#perso">Customize</a></li><li><a href="index.html#telecharger">Download</a></li></ul></div>
-      <div><h4>Games</h4><ul><li><a href="jeux.html">Games list</a></li><li><a href="jeux.html#niveaux">Tracking levels</a></li><li><a href="jeux.html#certification">Certification</a></li></ul></div>
-      <div><h4>Help</h4><ul><li><a href="guide.html">Show the CTG status</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#vie-privee">Privacy</a></li></ul></div>
+      <div><h2 class="foot-h">Product</h2><ul><li><a href="index.html#comment">How it works</a></li><li><a href="index.html#perso">Customize</a></li><li><a href="index.html#telecharger">Download</a></li></ul></div>
+      <div><h2 class="foot-h">Games</h2><ul><li><a href="jeux.html">Games list</a></li><li><a href="jeux.html#niveaux">Tracking levels</a></li><li><a href="jeux.html#certification">Certification</a></li></ul></div>
+      <div><h2 class="foot-h">Help</h2><ul><li><a href="guide.html">Show the CTG status</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#vie-privee">Privacy</a></li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 CTG</span>

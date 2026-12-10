@@ -1,4 +1,14 @@
 /* CTG · site. Couleurs du logo : vert néon, argent, noir. Titres italiques « chrome », données en mono. */
+/* Police de secours (Segoe UI sous Windows, Arial ailleurs) mise à la largeur d'Inter : quand Inter arrive,
+   le texte garde la même place et la page ne saute pas (barre de recherche des jeux surtout). */
+@font-face { font-family: "Inter Fallback"; src: local("Segoe UI"), local("SegoeUI"); font-weight: 400; size-adjust: 108.2%; ascent-override: 89.5%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Segoe UI"), local("SegoeUI"); font-weight: 500; size-adjust: 109.3%; ascent-override: 88.6%; descent-override: 22.1%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); font-weight: 600; size-adjust: 107.3%; ascent-override: 90.3%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); font-weight: 700 900; size-adjust: 104.2%; ascent-override: 93%; descent-override: 23.2%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback A"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 106.2%; ascent-override: 91.2%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback A"; src: local("Arial"), local("ArialMT"); font-weight: 500; size-adjust: 107.3%; ascent-override: 90.3%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback A"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600; size-adjust: 101%; ascent-override: 95.9%; descent-override: 23.9%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback A"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700 900; size-adjust: 102.1%; ascent-override: 94.9%; descent-override: 23.6%; line-gap-override: 0%; }
 :root {
   --bg: #050506;
   --bg-2: #08070A;
@@ -23,7 +33,7 @@
   --radius: 14px;
   --wrap: 1180px;
   --display: "Exo 2", "Segoe UI", system-ui, sans-serif;
-  --body: Inter, "Segoe UI", system-ui, sans-serif;
+  --body: Inter, "Inter Fallback", "Inter Fallback A", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -55,7 +65,7 @@ p { margin: 0; }
   background: linear-gradient(180deg, #FFFFFF 0%, #E9E9E9 46%, #9C9C9C 57%, #DADADA 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.chrome em { font-style: italic; background: linear-gradient(180deg, #CDB0FF 0%, #7D3AF0 50%, #4811A8 62%, #9A6AEE 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chrome em { font-style: italic; background: linear-gradient(180deg, #CDB0FF 0%, #7D3AF0 50%, #7036E0 62%, #9A6AEE 100%); -webkit-background-clip: text; background-clip: text; color: transparent; } /* bande sombre (62 %) gardée au-dessus de 3:1 */
 h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 16px; }
 .eyebrow b { color: var(--faint); font-weight: 500; }
@@ -118,8 +128,12 @@ h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 }
 .hero-in { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; min-height: min(680px, calc(100vh - 120px)); }
 .live-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(12, 11, 14, .7); font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 26px; }
-.live-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(139, 92, 246, .6); animation: ping 2s infinite; }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, .55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(139, 92, 246, 0); } }
+/* Point « en direct » : le halo est un calque agrandi (transform + opacity), animé par la carte graphique sans recalcul à chaque image. */
+.live-pill i { position: relative; flex-shrink: 0; width: 8px; height: 8px; }
+.live-pill i::before, .live-pill i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.live-pill i::before { background: rgba(139, 92, 246, .55); animation: ping 2s infinite; }
+.live-pill i::after { background: var(--green); }
+@keyframes ping { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3.25); opacity: 0; } }
 .hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; margin-bottom: 24px; padding-bottom: 6px; }
 .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.35em); animation: word .8s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 120ms); }
 @keyframes word { to { opacity: 1; transform: none; } }
@@ -134,8 +148,17 @@ h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 .orbit .ring { fill: none; stroke: url(#ring); stroke-width: 1.6; stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: draw 2.4s .3s var(--ease) forwards; }
 .orbit .ring-2 { stroke-width: 1; opacity: .35; animation-delay: .6s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.orbit .sat { fill: var(--green-soft); filter: drop-shadow(0 0 8px var(--green)); }
-.tilt { position: relative; transform-style: preserve-3d; transition: transform .5s var(--ease); will-change: transform; }
+/* Satellite : un point HTML posé sur l'ellipse du SVG (même boîte 1000×600, même rotation de -14°). Deux translations
+   en cosinus et sinus (décalées d'un quart de tour) le font tourner ; animées par la carte graphique, sans calcul de
+   mise en page à chaque image (l'ancienne animation SVG en demandait une par image). */
+.orbit-sat { aspect-ratio: 5 / 3; transform: translateY(-50%) rotate(-14deg); }
+.orbit-sat .sat-x, .orbit-sat .sat-y { position: absolute; inset: 0; }
+.orbit-sat .sat-x { animation: satX 14s cubic-bezier(.37, 0, .63, 1) infinite; }
+.orbit-sat .sat-y { animation: satY 14s cubic-bezier(.37, 0, .63, 1) -10.5s infinite; }
+.orbit-sat .sat { position: absolute; left: 50%; top: 50%; width: 1.4%; aspect-ratio: 1; margin: -.7% 0 0 -.7%; border-radius: 50%; background: var(--green-soft); box-shadow: 0 0 8px var(--green); }
+@keyframes satX { 0%, 100% { transform: translateX(47%); } 50% { transform: translateX(-47%); } }
+@keyframes satY { 0%, 100% { transform: translateY(25%); } 50% { transform: translateY(-25%); } }
+.tilt { position: relative; max-width: 100%; transform-style: preserve-3d; transition: transform .5s var(--ease); will-change: transform; } /* max-width : la carte rétrécit sur 320 px (lignes coupées par « … ») */
 
 /* Carte de profil Discord (maquette) */
 .dc-profile { position: relative; width: min(380px, 100%); background: var(--dc); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 100px rgba(0, 0, 0, .7), 0 0 0 1px #2B2D31, 0 0 120px rgba(139, 92, 246, .08); }
@@ -161,8 +184,18 @@ h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 .dc-hover { margin-top: 12px; font-size: 12px; color: #949BA4; border-top: 1px solid var(--dc-line); padding-top: 10px; }
 .dc-dots { display: flex; justify-content: center; gap: 4px; padding: 0 0 14px; }
 .dc-dots button { width: 30px; height: 26px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
-.dc-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #4E5058; transition: background .25s, width .35s var(--ease); }
-.dc-dots button[aria-selected="true"]::before { background: var(--green); width: 22px; }
+.dc-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #80848E; transition: background .25s, width .35s var(--ease); }
+.dc-dots button[aria-pressed="true"]::before, .dc-dots button[aria-selected="true"]::before { background: var(--green); width: 22px; }
+/* Bouton « Mettre en pause les animations » (ajouté par script.js) : dans la carte de l'accueil, à droite des points. */
+.motion-toggle { position: absolute; right: 12px; bottom: 14px; width: 26px; height: 26px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #80848E; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.motion-toggle:hover { color: #DBDEE1; background: rgba(255, 255, 255, .06); }
+.motion-toggle[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--green); }
+.motion-toggle .mt-ico { display: grid; place-items: center; }
+.motion-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+.motion-toggle-text { position: static; width: auto; height: auto; min-height: 36px; display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 6px 14px 6px 12px; border-color: var(--line-2); border-radius: 999px; background: var(--card); color: var(--muted); font: inherit; font-size: 13.5px; }
+.motion-toggle-text:hover { color: var(--text); background: var(--card); border-color: var(--green); }
+.motion-toggle-text[aria-pressed="true"] { color: var(--text); background: #100A19; }
+.motion-toggle-text svg { width: 11px; height: 11px; }
 .fade { animation: fade .45s var(--ease); }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 
@@ -192,6 +225,12 @@ h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 .section-alt { background: var(--bg-2); border-block: 1px solid #100E14; }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
+.reveal:target { transform: none; transition-property: opacity; } /* cible d'un lien (#certification…) : déjà à sa place (sans glisser) quand la page défile jusqu'à elle, pas 26 px trop haut sous l'en-tête */
+.legal > .reveal { opacity: 1; transform: none; transition: none; } /* texte légal : toujours lisible, sans animation d'entrée */
+@media (scripting: none) { /* sans JavaScript : tout est visible tout de suite */
+  .reveal { opacity: 1; transform: none; }
+  .marquee { display: none; }
+}
 
 /* Étapes reliées par une ligne qui se remplit */
 .steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -236,8 +275,13 @@ h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 
 /* Infobulle (« Certifié » au survol du logo) */
 .tip { position: relative; display: inline-flex; }
-.tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px); white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: #EDEBF1; color: #050506; font: 600 12px/1.2 var(--body); font-style: normal; letter-spacing: 0; text-transform: none; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); z-index: 10; }
-.tip:hover::after, .tip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+/* Créée seulement au survol (cachée, elle élargissait la page des petits téléphones). Son texte est décoratif
+   (« / "" ») : l'image porte déjà le même texte alternatif. Survolable elle-même grâce au pont invisible
+   entre l'icône et l'infobulle ; Échap la ferme (script.js). */
+.tip:hover::after { content: attr(data-tip); content: attr(data-tip) / ""; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 0); white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: #EDEBF1; color: #050506; font: 600 12px/1.2 var(--body); font-style: normal; letter-spacing: 0; text-transform: none; z-index: 10; animation: tipIn .2s var(--ease); }
+@keyframes tipIn { from { opacity: 0; transform: translate(-50%, 4px); } }
+.tip:hover::before { content: ""; position: absolute; left: -6px; right: -6px; bottom: 100%; height: 10px; }
+.tip-hide .tip:hover::after, .tip-hide .tip:hover::before { content: none; }
 
 /* Deux colonnes */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
@@ -267,14 +311,15 @@ h2.chrome { font-size: clamp(32px, 4.4vw, 52px); padding-bottom: 3px; }
 .z1::after, .z2::after { top: calc(100% + 4px); }
 .z3::after, .z4::after { bottom: calc(100% + 4px); }
 @keyframes zone { 0% { opacity: 0; transform: scale(1.06); } 6%, 24% { opacity: 1; transform: none; } 30%, 100% { opacity: 0; } }
-.scanline { position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(139, 92, 246, .10), transparent); animation: scan 4s linear infinite; }
-@keyframes scan { from { top: -30%; } to { top: 100%; } }
+/* Balayage déplacé par transform (sa propre hauteur = 30 % de l'écran : -100 % à 333 % = de -30 % à 100 %), sans relayout. */
+.scanline { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(139, 92, 246, .10), transparent); transform: translateY(-100%); animation: scan 4s linear infinite; }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(333.34%); } }
 .arc-demo, .style-demo { display: flex; flex-direction: column; gap: 16px; }
 .moments { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); width: fit-content; max-width: 100%; }
 .moments button, .styles button { font: inherit; cursor: pointer; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
 .moments button { min-height: 38px; padding: 6px 13px; font-size: 13.5px; font-weight: 600; }
-.moments button[aria-selected="true"] { background: var(--accent); color: #fff; }
-.moments button:hover:not([aria-selected="true"]) { color: var(--text); background: #120F17; }
+.moments button[aria-pressed="true"], .moments button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.moments button:hover:not([aria-pressed="true"]):not([aria-selected="true"]) { color: var(--text); background: #120F17; }
 
 .styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .styles button { text-align: left; padding: 12px 14px; min-height: 66px; display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line-2); background: var(--card); }
@@ -322,7 +367,7 @@ details p { padding: 0 40px 22px 0; color: var(--muted); }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
 .foot-brand img { width: 110px; margin-bottom: 14px; }
 .foot-brand p { font-size: 14px; color: var(--muted); max-width: 280px; }
-.foot h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+.foot h4, .foot .foot-h { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .foot ul a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .foot ul a:hover { color: var(--text); }
@@ -335,7 +380,7 @@ details p { padding: 0 40px 22px 0; color: var(--muted); }
 .page-hero h1 { font-size: clamp(40px, 5.6vw, 68px); line-height: 1; padding-bottom: 4px; }
 .toolbar { position: sticky; top: 72px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 0; background: rgba(5, 5, 6, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .search { position: relative; flex: 1 1 260px; }
-.search input { width: 100%; height: 44px; padding: 0 16px 0 42px; border-radius: 11px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: inherit; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+.search input { width: 100%; height: 44px; padding: 0 16px 0 42px; border-radius: 11px; border: 1px solid #645C75; background: var(--card); color: var(--text); font: inherit; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
 .search input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(139, 92, 246, .12); }
 .search svg { position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; fill: none; stroke: var(--faint); stroke-width: 2; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -346,6 +391,15 @@ details p { padding: 0 40px 22px 0; color: var(--muted); }
 .sort { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--muted); font: inherit; font-size: 13.5px; }
 .result-count { font-family: var(--mono); font-size: 12px; color: var(--faint); padding: 18px 0 10px; }
 .glist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 40px; }
+/* Place réservée avant l'arrivée de la liste (data/games.js) : la page ne saute plus quand elle s'affiche. */
+.glist:empty { min-height: 100vh; }
+.result-count:empty::before { content: "\00a0"; }
+.filters button span:empty { display: inline-block; min-width: 2ch; }
+.filters button[data-filter="all"] span:empty { min-width: 4ch; }
+.filters button[data-filter="base"] span:empty { min-width: 3ch; }
+.filters button[data-filter="ecran"] span:empty { min-width: 1ch; }
+/* Barre collante : le focus clavier s'arrête sous elle (--tbh = sa hauteur, mesurée par script.js). */
+@media (min-width: 681px) { .glist .grow, .glist summary, .more { scroll-margin-top: calc(var(--tbh, 140px) + 12px); } }
 .grow { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 16px; }
 .grow > img, .grow .ph { width: 44px; height: 44px; border-radius: 10px; background: #151319; }
 .grow .ph { display: grid; place-items: center; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 15px; color: var(--muted); }
@@ -361,6 +415,7 @@ details p { padding: 0 40px 22px 0; color: var(--muted); }
 .doc-body h2 { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 30px; margin: 0 0 14px; }
 .doc-body h3 { font-size: 18px; margin: 26px 0 8px; display: flex; align-items: center; gap: 10px; }
 .doc-body p, .doc-body li { color: var(--muted); }
+.doc-body li { overflow-wrap: anywhere; } /* chemins sans espace (%APPDATA%\…) : coupés plutôt que de déborder sur 320 px */
 .doc-body p + p { margin-top: 10px; }
 .doc-body section { padding-bottom: 56px; }
 .doc-body ul { padding-left: 20px; display: grid; gap: 6px; }
@@ -376,12 +431,12 @@ details p { padding: 0 40px 22px 0; color: var(--muted); }
   .menu-open .top { background: rgba(5, 5, 6, .97); }
   .menu-open .nav { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 72px; padding: 12px 20px 20px; background: rgba(5, 5, 6, .97); border-bottom: 1px solid var(--line); }
   .menu-open .nav a { font-size: 16px; padding: 12px 6px; }
-  .hero-in, .split { grid-template-columns: 1fr; gap: 48px; min-height: 0; }
+  .hero-in, .split { grid-template-columns: minmax(0, 1fr); gap: 48px; min-height: 0; } /* minmax(0, …) : les lignes sans retour ne débordent plus des petits téléphones */
   .split-rev > :first-child { order: 2; }
   .games, .glist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards4, .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-grid { grid-template-columns: 1fr 1fr; }
-  .doc { grid-template-columns: 1fr; gap: 24px; }
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .doc-nav { position: static; display: flex; flex-wrap: wrap; }
   .stage { min-height: 520px; }
 }
@@ -399,17 +454,69 @@ details p { padding: 0 40px 22px 0; color: var(--muted); }
   .foot-grid { grid-template-columns: 1fr; }
   .toolbar { position: static; }
 }
-/* Animations réduites (réglage Windows) : on garde les fondus et les petites démos, on retire les grands mouvements. */
+@media (max-width: 350px) { .hero h1 { font-size: 38px; } } /* 320 px : « Discord-Status, » tient sur la ligne */
+
+/* Boucles figées : bouton pause (html.paused) ou hors écran (.off, posé par script.js). !important : l'emporte sur
+   les raccourcis « animation » des maquettes du guide. */
+.paused .live-pill i::before, .live-pill.off i::before,
+.paused .marquee-row, .marquee.off .marquee-row,
+.paused .zone, .paused .scanline, .screen.off .zone, .screen.off .scanline,
+.paused .mock *, .paused .mock *::before, .paused .mock *::after,
+.mock.off *, .mock.off *::before, .mock.off *::after,
+.paused .orbit-sat *, .orbit-sat.off * { animation-play-state: paused !important; }
+
+/* Animations réduites (réglage Windows) : on garde les fondus, on retire tout ce qui bouge en boucle. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { transform: none; transition: opacity .6s ease; }
   .hero h1 .w { transform: none; animation-name: wordFade; }
   @keyframes wordFade { to { opacity: 1; } }
-  .marquee-row { animation-duration: 140s; }
-  .marquee-row + .marquee-row { animation-duration: 170s; }
+  .marquee-row { animation: none; }
+  .live-pill i::before { animation: none; opacity: 0; }
+  .zone { animation: none; opacity: 1; } /* les 4 zones lues restent affichées, immobiles */
   .scanline { display: none; }
   .tilt { transform: none !important; }
   .spot:hover { transform: none; }
+  /* Maquettes du guide : image fixe de l'état final (réglage fait, statut CTG affiché). */
+  .mock *, .mock *::before, .mock *::after { animation: none !important; }
+  .mock .cursor, .mock .click { display: none; }
+  .mock .side .hl { background: #404249; color: #fff; }
+  .mock .sw.turnon { background: #23A55A; }
+  .mock .sw.turnon::after { left: 17px; }
+  .mock .fade-a { opacity: 0; }
+  .mock .fade-b { opacity: 1; }
+  .mock .tl { opacity: 1; }
+  .mock .tl:nth-child(2) { border-color: var(--green); }
+}
+
+/* Contraste élevé de Windows (couleurs forcées) : les traits dessinés en couleur de fond restent visibles,
+   et l'élément choisi garde un repère. */
+@media (forced-colors: active) {
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { forced-color-adjust: none; background: ButtonText; }
+  .menu-open .menu-btn span { background: transparent; }
+  .dc-dots button::before { forced-color-adjust: none; background: ButtonText; }
+  .dc-dots button[aria-pressed="true"]::before, .dc-dots button[aria-selected="true"]::before { background: Highlight; }
+  .moments button[aria-pressed="true"], .moments button[aria-selected="true"], .styles button[aria-checked="true"],
+  .filters button[aria-pressed="true"], .motion-toggle[aria-pressed="true"] { border: 2px solid Highlight; }
+  details:not(.lang):not(.gcustom) > summary::before, details:not(.lang):not(.gcustom) > summary::after { forced-color-adjust: none; background: CanvasText; }
+  .motion-toggle { border-color: ButtonText; }
+}
+
+/* Lecteurs d'écran seulement */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Impression : texte noir sur blanc, tout le contenu visible, décor et commandes retirés. */
+@media print {
+  *, *::before, *::after { color: #000 !important; background-color: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+  body { overflow: visible; font-size: 11pt; }
+  body::after, .skip, .top, .marquee, .stage, .orbit, .orbit-bg, .feed, .motion-toggle, .toolbar, .more, .doc-nav, .arc-demo, .style-demo, .mock, .cta-row, .btn, .hero::before, .page-hero::before { display: none !important; }
+  .reveal, .hero h1 .w { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .chrome, .chrome em, .chrome .w { background: none !important; -webkit-text-fill-color: currentColor; }
+  .hero, .page-hero, .section, .foot { padding: 18pt 0; border: 0; }
+  .hero-in, .split, .doc, .tipcard { display: block; min-height: 0; }
+  .spot, .install li, .level, .note, .plan { border: 1px solid #999; break-inside: avoid; }
+  .spot:hover { transform: none; }
+  a { text-decoration: underline; }
 }
 
 /* Langues */

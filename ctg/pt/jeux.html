@@ -3,22 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://ctg-api.mikuan.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>CTG · Os jogos e o que mostra</title>
-<meta name="description" content="A lista completa dos jogos que o CTG reconhece, e o que o teu estado do Discord mostra para cada um: acompanhamento certificado, acompanhamento detalhado, leitura de ecrã ou estado básico.">
+<title>CTG · Lista de jogos compatíveis com o estado do Discord</title>
+<meta name="description" content="Todos os jogos que o CTG reconhece e o que o teu estado do Discord mostra em cada um: acompanhamento certificado ou detalhado, leitura de ecrã ou básico.">
 <meta name="theme-color" content="#050506">
-<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="canonical" href="https://mikuann.github.io/ctg/pt/jeux.html">
+<link rel="alternate" hreflang="fr" href="https://mikuann.github.io/ctg/jeux.html">
+<link rel="alternate" hreflang="en" href="https://mikuann.github.io/ctg/en/jeux.html">
+<link rel="alternate" hreflang="es" href="https://mikuann.github.io/ctg/es/jeux.html">
+<link rel="alternate" hreflang="de" href="https://mikuann.github.io/ctg/de/jeux.html">
+<link rel="alternate" hreflang="pt" href="https://mikuann.github.io/ctg/pt/jeux.html">
+<link rel="alternate" hreflang="x-default" href="https://mikuann.github.io/ctg/jeux.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CTG">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://mikuann.github.io/ctg/pt/jeux.html">
+<meta property="og:title" content="CTG · Lista de jogos compatíveis com o estado do Discord">
+<meta property="og:description" content="Todos os jogos que o CTG reconhece e o que o teu estado do Discord mostra em cada um: acompanhamento certificado ou detalhado, leitura de ecrã ou básico.">
+<meta property="og:image" content="https://mikuann.github.io/ctg/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CTG · Constant Tracking Games">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="../assets/ctg-mark.svg">
+<link rel="preconnect" href="https://cdn.discordapp.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
-<link rel="alternate" hreflang="fr" href="../jeux.html">
-<link rel="alternate" hreflang="en" href="../en/jeux.html">
-<link rel="alternate" hreflang="es" href="../es/jeux.html">
-<link rel="alternate" hreflang="de" href="../de/jeux.html">
-<link rel="alternate" hreflang="pt" href="jeux.html">
+<noscript><style>.reveal{opacity:1;transform:none}.marquee{display:none}</style></noscript>
 </head>
 <body>
 
@@ -27,17 +42,18 @@
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index.html" aria-label="CTG, início">
-      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="96" height="49">
+      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 192w, ../assets/ctg-logo@2x.png 384w" sizes="96px" alt="CTG" width="96" height="49">
     </a>
     <nav class="nav" id="nav" aria-label="Menu">
       <a href="index.html#comment">Como funciona</a>
       <a href="jeux.html" aria-current="page">Jogos</a>
       <a href="index.html#arc">Leitura de ecrã</a>
       <a href="index.html#perso">Personalizar</a>
+      <a href="index.html#premium">CTG+</a>
       <a href="guide.html">Ajuda Discord</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
-    <details class="lang"><summary aria-label="Idioma">PT</summary><div class="lang-menu"><a href="../jeux.html" hreflang="fr" lang="fr">Français</a><a href="../en/jeux.html" hreflang="en" lang="en">English</a><a href="../es/jeux.html" hreflang="es" lang="es">Español</a><a href="../de/jeux.html" hreflang="de" lang="de">Deutsch</a><a href="jeux.html" aria-current="true" hreflang="pt" lang="pt">Português</a></div></details>
+    <details class="lang"><summary aria-label="PT, mudar de idioma">PT</summary><div class="lang-menu"><a href="../jeux.html" hreflang="fr" lang="fr">Français</a><a href="../en/jeux.html" hreflang="en" lang="en">English</a><a href="../es/jeux.html" hreflang="es" lang="es">Español</a><a href="../de/jeux.html" hreflang="de" lang="de">Deutsch</a><a href="jeux.html" aria-current="true" hreflang="pt" lang="pt">Português</a></div></details>
     <button class="menu-btn" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <a class="btn btn-sm" href="index.html#telecharger">Descarregar</a>
   </div>
@@ -72,6 +88,7 @@
         <option value="az">De A a Z</option>
       </select>
     </div>
+    <h2 class="sr-only">Lista de jogos</h2>
     <p class="result-count" id="count" aria-live="polite"></p>
     <div class="glist" id="glist"></div>
     <button class="btn btn-ghost more" id="more" type="button" hidden>Mostrar mais</button>
@@ -95,6 +112,8 @@
           <p>O CTG lê uma fonte precisa do jogo: o seu registo, o último save, uma API local ou uma memória partilhada pensada para ferramentas (como nos simuladores de corrida). O acompanhamento é programado a partir da documentação e dos ficheiros do jogo e certificado depois de testado a sério.</p>
           <h3><span class="tag tag-amber">Leitura de ecrã</span></h3>
           <p>Para os jogos que não partilham nada, o CTG lê algumas pequenas zonas do ecrã (temporizador, nome do mapa…). Ativo para ARC Raiders, em preparação para Marvel Rivals, Apex Legends, Overwatch e Dead by Daylight.</p>
+          <p>Para preparar estes quatro jogos, uma opção (desligada por defeito a partir da versão 3.5.4) guarda uma captura de toda a janela do jogo a cada 20 segundos enquanto jogas, até 400 por jogo. Estas imagens ficam no teu PC e nunca são enviadas.</p>
+          <p>No ARC Raiders, o CTG também lê o teu miniperfil público da Steam: enquanto o jogo está aberto, o teu ID da Steam é enviado à Steam a cada 20 segundos.</p>
           <h3><span class="tag tag-violet">Estado do jogo</span></h3>
           <p>O jogo já envia o seu próprio estado detalhado ao Discord (osu!, Warframe, SCP: Secret Laboratory…). O CTG deixa-o para não o substituir.</p>
           <h3><span class="tag tag-grey">Reconhecido</span></h3>
@@ -127,12 +146,12 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="110" height="56">
+        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 192w, ../assets/ctg-logo@2x.png 384w" sizes="110px" alt="CTG" width="110" height="56" loading="lazy">
         <p>Constant Tracking Games. Sempre em jogo, sempre atualizado.</p>
       </div>
-      <div><h4>Produto</h4><ul><li><a href="index.html#comment">Como funciona</a></li><li><a href="index.html#perso">Personalizar</a></li><li><a href="index.html#telecharger">Descarregar</a></li></ul></div>
-      <div><h4>Jogos</h4><ul><li><a href="jeux.html">Lista de jogos</a></li><li><a href="jeux.html#niveaux">Níveis de acompanhamento</a></li><li><a href="jeux.html#certification">Certificação</a></li></ul></div>
-      <div><h4>Ajuda</h4><ul><li><a href="guide.html">Mostrar o estado CTG</a></li><li><a href="index.html#faq">Perguntas frequentes</a></li><li><a href="index.html#vie-privee">Privacidade</a></li></ul></div>
+      <div><h2 class="foot-h">Produto</h2><ul><li><a href="index.html#comment">Como funciona</a></li><li><a href="index.html#perso">Personalizar</a></li><li><a href="index.html#telecharger">Descarregar</a></li></ul></div>
+      <div><h2 class="foot-h">Jogos</h2><ul><li><a href="jeux.html">Lista de jogos</a></li><li><a href="jeux.html#niveaux">Níveis de acompanhamento</a></li><li><a href="jeux.html#certification">Certificação</a></li></ul></div>
+      <div><h2 class="foot-h">Ajuda</h2><ul><li><a href="guide.html">Mostrar o estado CTG</a></li><li><a href="index.html#faq">Perguntas frequentes</a></li><li><a href="index.html#vie-privee">Privacidade</a></li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 CTG</span>
