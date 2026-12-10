@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CTG · Los juegos y lo que muestra</title>
+<meta name="description" content="La lista completa de juegos que reconoce CTG, y lo que tu estado de Discord muestra para cada uno: seguimiento certificado, seguimiento detallado, lectura de pantalla o estado básico.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/ctg-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="fr" href="../jeux.html">
+<link rel="alternate" hreflang="en" href="../en/jeux.html">
+<link rel="alternate" hreflang="es" href="jeux.html">
+<link rel="alternate" hreflang="de" href="../de/jeux.html">
+<link rel="alternate" hreflang="pt" href="../pt/jeux.html">
+</head>
+<body>
+
+<a class="skip" href="#contenu">Ir al contenido</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="CTG, inicio">
+      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="96" height="49">
+    </a>
+    <nav class="nav" id="nav" aria-label="Menú">
+      <a href="index.html#comment">Funcionamiento</a>
+      <a href="jeux.html" aria-current="page">Juegos</a>
+      <a href="index.html#arc">Lectura de pantalla</a>
+      <a href="index.html#perso">Personalizar</a>
+      <a href="guide.html">Ayuda Discord</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <details class="lang"><summary aria-label="Idioma">ES</summary><div class="lang-menu"><a href="../jeux.html" hreflang="fr" lang="fr">Français</a><a href="../en/jeux.html" hreflang="en" lang="en">English</a><a href="jeux.html" aria-current="true" hreflang="es" lang="es">Español</a><a href="../de/jeux.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/jeux.html" hreflang="pt" lang="pt">Português</a></div></details>
+    <button class="menu-btn" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <a class="btn btn-sm" href="index.html#telecharger">Descargar</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><b>Juegos</b> <span data-count="total">1051</span> reconocidos</p>
+      <h1 class="chrome" data-words>Lo que muestra CTG, <em>juego a juego.</em></h1>
+      <p class="sub">Cada juego comparte más o menos información. Aquí tienes, para cada uno, lo que tu estado de Discord muestra hoy. Los juegos con el logo CTG están certificados: su seguimiento se ha comprobado en partidas reales.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="Buscar un juego…" autocomplete="off" aria-label="Buscar un juego">
+      </label>
+      <div class="filters" role="group" aria-label="Filtrar por nivel de seguimiento">
+        <button type="button" data-filter="all" aria-pressed="true">Todos <span></span></button>
+        <button type="button" data-filter="cert" aria-pressed="false">Certificados <span></span></button>
+        <button type="button" data-filter="detail" aria-pressed="false">Seguimiento detallado <span></span></button>
+        <button type="button" data-filter="ecran" aria-pressed="false">Lectura de pantalla <span></span></button>
+        <button type="button" data-filter="propre" aria-pressed="false">Estado del juego <span></span></button>
+        <button type="button" data-filter="base" aria-pressed="false">Reconocidos <span></span></button>
+      </div>
+      <select class="sort" id="sort" aria-label="Ordenar">
+        <option value="pop">Los más jugados</option>
+        <option value="level">Por nivel de seguimiento</option>
+        <option value="az">De la A a la Z</option>
+      </select>
+    </div>
+    <p class="result-count" id="count" aria-live="polite"></p>
+    <div class="glist" id="glist"></div>
+    <button class="btn btn-ghost more" id="more" type="button" hidden>Mostrar más</button>
+  </div>
+
+  <section class="section section-alt" id="doc">
+    <div class="wrap doc">
+      <nav class="doc-nav" aria-label="Índice">
+        <a href="#niveaux">Niveles de seguimiento</a>
+        <a href="#certification">La certificación</a>
+        <a href="#reglages">Ajustes útiles</a>
+        <a href="#ajouter">Falta un juego</a>
+      </nav>
+      <div class="doc-body">
+        <section id="niveaux" class="reveal">
+          <p class="eyebrow"><b>Doc</b> Leer la lista</p>
+          <h2>Niveles de seguimiento</h2>
+          <h3><span class="tag">Certificado</span></h3>
+          <p>Seguimiento detallado comprobado en partidas reales: cada momento del juego (menú, cola, partida…) se ha jugado y el estado mostrado coincidía. El logo CTG aparece junto al nombre.</p>
+          <h3><span class="tag tag-cyan">Seguimiento detallado</span></h3>
+          <p>CTG lee una fuente concreta del juego: su registro, su último guardado, una API local o una memoria compartida pensada para herramientas (como en los simuladores de carreras). El seguimiento se programa a partir de la documentación y los archivos del juego, y se certifica cuando se ha probado de verdad.</p>
+          <h3><span class="tag tag-amber">Lectura de pantalla</span></h3>
+          <p>Para los juegos que no comparten nada, CTG lee unas pequeñas zonas de la pantalla (temporizador, nombre del mapa…). Activo para ARC Raiders, en preparación para Marvel Rivals, Apex Legends, Overwatch y Dead by Daylight.</p>
+          <h3><span class="tag tag-violet">Estado del juego</span></h3>
+          <p>El juego ya envía su propio estado detallado a Discord (osu!, Warframe, SCP: Secret Laboratory…). CTG lo deja para no sobrescribirlo.</p>
+          <h3><span class="tag tag-grey">Reconocido</span></h3>
+          <p>Nombre e icono oficiales, duración de la sesión y horas de juego en Steam. Con la opción «Estado de Steam», CTG también recoge lo que el juego muestra en tu perfil de Steam. «En estudio» significa que se ha localizado una fuente de seguimiento detallado que falta probar.</p>
+        </section>
+        <section id="certification" class="reveal">
+          <h2>La certificación</h2>
+          <p>Un juego pasa a «Certificado» solo después de una prueba en partidas reales, no con datos de ejemplo. Un seguimiento detallado que aún no se ha probado sigue en «Seguimiento detallado», aunque ya esté activo en la app.</p>
+          <div class="note">En la app como aquí, el logo CTG junto a un juego indica la certificación. Pasa el ratón por encima para ver «Certificado CTG».</div>
+        </section>
+        <section id="reglages" class="reveal">
+          <h2>Ajustes útiles</h2>
+          <ul>
+            <li><b>Juegos Source</b> (Team Fortress 2, Garry's Mod, Left 4 Dead 2, Portal 2, Half-Life 2…) y <b>Deadlock</b>: añade <span class="path">-condebug</span> a las opciones de lanzamiento de Steam para que se muestre el mapa.</li>
+            <li><b>Counter-Strike 2</b> y <b>Dota 2</b>: CTG instala solo el pequeño archivo de integración oficial de Valve. Reinicia el juego una vez.</li>
+            <li><b>Estado de Steam</b> (ajustes de CTG): los detalles de juego de tu perfil de Steam deben ser públicos.</li>
+            <li><b>Skyrim, Fallout 4, Stardew Valley, Cities: Skylines II</b>: la información viene del último guardado y cambia cuando el juego guarda.</li>
+          </ul>
+        </section>
+        <section id="ajouter" class="reveal">
+          <h2>¿Falta un juego?</h2>
+          <p>En la app, busca el juego y haz clic en «Lo estoy jugando ahora». Si no está en la lista, «Asociar un programa abierto» lo vincula de una vez por todas: tendrá al menos su nombre y la duración de la sesión.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="110" height="56">
+        <p>Constant Tracking Games. Siempre en juego, siempre al día.</p>
+      </div>
+      <div><h4>Producto</h4><ul><li><a href="index.html#comment">Funcionamiento</a></li><li><a href="index.html#perso">Personalizar</a></li><li><a href="index.html#telecharger">Descargar</a></li></ul></div>
+      <div><h4>Juegos</h4><ul><li><a href="jeux.html">Lista de juegos</a></li><li><a href="jeux.html#niveaux">Niveles de seguimiento</a></li><li><a href="jeux.html#certification">Certificación</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="guide.html">Mostrar el estado CTG</a></li><li><a href="index.html#faq">Preguntas frecuentes</a></li><li><a href="index.html#vie-privee">Privacidad</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CTG</span>
+      <span class="foot-legal"><a href="legal.html#mentions">Aviso legal</a> · <a href="legal.html#cgv">Condiciones de venta</a> · <a href="legal.html#confidentialite">Privacidad</a></span>
+      <span>CTG no está afiliado a Discord ni a los editores de los juegos citados. Los nombres e iconos de los juegos pertenecen a sus propietarios.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../data/games-es.js"></script>
+<script src="../data/i18n-es.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

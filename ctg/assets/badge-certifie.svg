@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Certifié CTG">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A102A"/><stop offset="1" stop-color="#0B0711"/></linearGradient>
+  </defs>
+  <path d="M32 3 L55 12 V30 C55 45 45 55 32 61 C19 55 9 45 9 30 V12 Z" fill="url(#b)" stroke="#8B5CF6" stroke-width="2.4" stroke-linejoin="round"/>
+  <g transform="rotate(-18 32 32)"><ellipse cx="32" cy="32" rx="19" ry="7" fill="none" stroke="#8B5CF6" stroke-opacity=".45" stroke-width="1.6"/><circle cx="47" cy="27.6" r="2.6" fill="#B18AF5"/></g>
+  <path d="M22 32.5 L29 39.5 L43 25" fill="none" stroke="#EDEBF1" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

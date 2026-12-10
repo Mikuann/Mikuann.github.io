@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es" data-root="../" data-api="https://ctg-api.A_REMPLIR.workers.dev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CTG · Tu estado de Discord, en directo</title>
+<meta name="description" content="CTG sigue tus partidas sin parar y muestra a tus amigos de Discord por dónde vas: rango, campeón, mapa, tiempo restante de la incursión. Más de 1000 juegos reconocidos, sin hacer nada.">
+<meta name="theme-color" content="#050506">
+<!-- Une fois en ligne : mettre l'adresse complète du site dans og:image (ex. https://.../assets/og-image.png), sinon Discord n'affiche pas l'image d'aperçu. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CTG · Constant Tracking Games">
+<meta property="og:description" content="Tu estado de Discord, en directo: rango, campeón, mapa, tiempo restante de la incursión. Más de 1000 juegos reconocidos, sin hacer nada.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/ctg-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="fr" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="pt" href="../pt/index.html">
+</head>
+<body>
+
+<a class="skip" href="#contenu">Ir al contenido</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="CTG, inicio">
+      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="96" height="49">
+    </a>
+    <nav class="nav" id="nav" aria-label="Menú">
+      <a href="#comment">Funcionamiento</a>
+      <a href="jeux.html">Juegos</a>
+      <a href="#arc">Lectura de pantalla</a>
+      <a href="#perso">Personalizar</a>
+      <a href="#premium">CTG+</a>
+      <a href="guide.html">Ayuda Discord</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <details class="lang"><summary aria-label="Idioma">ES</summary><div class="lang-menu"><a href="../index.html" hreflang="fr" lang="fr">Français</a><a href="../en/index.html" hreflang="en" lang="en">English</a><a href="index.html" aria-current="true" hreflang="es" lang="es">Español</a><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/index.html" hreflang="pt" lang="pt">Português</a></div></details>
+    <button class="menu-btn" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <a class="btn btn-sm" href="#telecharger">Descargar</a>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- ============================================ HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="live-pill"><i></i><span><span data-count="total">1051</span> juegos reconocidos · actualizado cada segundo</span></p>
+        <h1 class="chrome" data-words>Tu estado de Discord, <em>en directo.</em></h1>
+        <p class="lead">CTG sigue tus partidas sin parar y muestra a tus amigos por dónde vas: rango, campeón, mapa, tiempo restante de la incursión. Tú lanzas el juego, él se encarga del resto.</p>
+        <div class="cta-row">
+          <a class="btn" href="#telecharger">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"></path></svg>
+            Descargar para Windows
+          </a>
+          <a class="btn btn-ghost" href="jeux.html">Ver los juegos</a>
+        </div>
+        <ul class="trust">
+          <li>Gratis</li><li>Cuenta opcional</li><li>Todo se queda en tu PC</li><li>5 idiomas</li>
+        </ul>
+      </div>
+
+      <div class="stage">
+        <svg class="orbit" viewBox="0 0 1000 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".5" stop-color="#8B5CF6" stop-opacity=".55"/><stop offset="1" stop-color="#B18AF5" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-14 500 300)">
+            <ellipse class="ring" id="orbit-path" cx="500" cy="300" rx="470" ry="150"/>
+            <ellipse class="ring ring-2" cx="500" cy="300" rx="400" ry="118"/>
+            <circle class="sat" r="7">
+              <animateMotion dur="14s" repeatCount="indefinite" path="M970,300 A470,150 0 1,1 30,300 A470,150 0 1,1 970,300"/>
+            </circle>
+          </g>
+        </svg>
+        <div class="tilt" id="tilt">
+          <div class="dc-profile" id="hero-card" aria-live="polite">
+            <div class="dc-banner"></div>
+            <div class="dc-head">
+              <div class="dc-avatar" aria-hidden="true"><img src="../assets/ctg-mark.svg" alt=""><i class="dc-status"></i></div>
+              <div>
+                <p class="dc-name">Tu nombre</p>
+                <p class="dc-tag">Lo que ven tus amigos</p>
+              </div>
+            </div>
+            <div class="dc-activity">
+              <p class="dc-label">Jugando a</p>
+              <div class="dc-row">
+                <div class="dc-art"><img class="big" data-role="art" alt="" width="84" height="84"><i class="dc-small" data-role="small"></i></div>
+                <div class="dc-lines">
+                  <strong data-role="game">ARC Raiders</strong>
+                  <span data-role="l1">En incursión · Puerto espacial</span>
+                  <span data-role="l2">Equipo propio · En dúo</span>
+                  <span class="dc-time" data-role="time"></span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-dots" role="tablist" aria-label="Ejemplos de estado">
+              <button type="button" role="tab" aria-label="League of Legends" data-hero="0"></button>
+              <button type="button" role="tab" aria-label="VALORANT" data-hero="1"></button>
+              <button type="button" role="tab" aria-label="Counter-Strike 2" data-hero="2"></button>
+              <button type="button" role="tab" aria-label="VRChat" data-hero="3"></button>
+              <button type="button" role="tab" aria-label="ARC Raiders" data-hero="4"></button>
+            </div>
+          </div>
+          <div class="feed" aria-hidden="true">
+            <div class="feed-head"><span>Registro CTG</span><span>● en directo</span></div>
+            <ol id="feed"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ DÉFILÉ -->
+  <div class="marquee" aria-label="Algunos juegos reconocidos">
+    <div class="marquee-row" id="mq1"></div>
+    <div class="marquee-row" id="mq2"></div>
+  </div>
+
+  <!-- ============================================ COMMENT ÇA MARCHE -->
+  <section class="section" id="comment">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><b>01</b> Funcionamiento</p>
+          <h2 class="chrome">Tú juegas. CTG sigue.</h2>
+        </div>
+      </div>
+      <div class="steps reveal">
+        <article class="step">
+          <span class="step-n">01</span>
+          <h3>Detecta tu juego</h3>
+          <p>CTG funciona en segundo plano, junto al reloj. En cuanto arranca uno de los <span data-count="total">1051</span> juegos de su lista, lo reconoce.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">02</span>
+          <h3>Sigue cada momento</h3>
+          <p>Sala, cola, selección, partida, fin de partida: lee lo que el juego ya comparte en tu PC y actualiza tu estado al segundo.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">03</span>
+          <h3>Tus amigos lo ven</h3>
+          <p>Rango, campeón, mapa, tiempo restante: todo aparece en tu perfil de Discord. No tienen que instalar nada.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ NIVEAUX DE SUIVI -->
+  <section class="section section-alt" id="jeux">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><b>02</b> Juegos</p>
+          <h2 class="chrome">Más de 1000 juegos, varios niveles de seguimiento</h2>
+          <p class="sub">Cada juego comparte más o menos información. CTG busca todo lo disponible y lo dice claramente.</p>
+        </div>
+        <a class="link-arrow" href="jeux.html">Ver la lista completa</a>
+      </div>
+      <div class="levels reveal" id="levels">
+        <article class="level" style="--c:var(--green)">
+          <p class="level-num" data-count="cert">13</p>
+          <h3><img src="../assets/badge-certifie.svg" alt="">Certificados CTG</h3>
+          <p>Seguimiento detallado comprobado en partidas reales.</p>
+          <div class="bar"><i data-bar="cert"></i></div>
+        </article>
+        <article class="level" style="--c:var(--cyan)">
+          <p class="level-num" data-count="detail">41</p>
+          <h3><span class="dot" style="--c:var(--cyan)"></span>Seguimiento detallado</h3>
+          <p>Mapa, personaje, modo o marcador, leídos en los archivos o la API del juego.</p>
+          <div class="bar"><i data-bar="detail"></i></div>
+        </article>
+        <article class="level" style="--c:var(--amber)">
+          <p class="level-num" data-count="screen">5</p>
+          <h3><span class="dot" style="--c:var(--amber)"></span>Lectura de pantalla</h3>
+          <p>Para los juegos que no comparten nada: ARC Raiders hoy, otros en preparación.</p>
+          <div class="bar"><i data-bar="screen"></i></div>
+        </article>
+        <article class="level" style="--c:#7F7988">
+          <p class="level-num" data-count="base">444</p>
+          <h3><span class="dot" style="--c:#7F7988"></span>Reconocidos</h3>
+          <p>Nombre, icono, duración de la sesión y horas de Steam. Y el estado de Steam del juego, como opción.</p>
+          <div class="bar"><i data-bar="base"></i></div>
+        </article>
+      </div>
+
+      <div class="games" style="margin-top:56px">
+        <article class="spot game reveal" data-game="lol"><img alt="" width="52" height="52"><div><h3>League of Legends</h3><p>Rango y LP, campeón y aspecto con su ilustración, rol, KDA en directo, tiempo de cola.</p></div></article>
+        <article class="spot game reveal" style="--d:60ms" data-game="valorant"><img alt="" width="52" height="52"><div><h3>VALORANT</h3><p>Agente, rango, marcador de la partida y KDA, selección de agente, campo de tiro.</p></div></article>
+        <article class="spot game reveal" style="--d:120ms" data-game="fortnite"><img alt="" width="52" height="52"><div><h3>Fortnite</h3><p>Sala, cola, partida en curso, modo, puesto estimado, aspecto equipado.</p></div></article>
+        <article class="spot game reveal" data-game="arcraiders"><img alt="" width="52" height="52"><div><h3>ARC Raiders</h3><p>Temporizador real de la incursión, mapa y condición, equipo, escuadra. Leído directamente en pantalla.</p></div></article>
+        <article class="spot game reveal" style="--d:60ms" data-game="vrchat"><img alt="" width="52" height="52"><div><h3>VRChat</h3><p>El mundo, el tipo de instancia, el número de jugadores y el avatar que llevas.</p></div></article>
+        <article class="spot game reveal" style="--d:120ms" data-game="cs2"><img alt="" width="52" height="52"><div><h3>Counter-Strike 2</h3><p>Modo, mapa, marcador, ronda y KDA en directo, con la integración oficial de Valve.</p></div></article>
+        <article class="spot game reveal" data-game="rocketleague"><img alt="" width="52" height="52"><div><h3>Rocket League</h3><p>Menús, cola, modo y estadio de la partida, partidas jugadas en la sesión.</p></div></article>
+        <article class="spot game reveal" style="--d:60ms" data-game="minecraft"><img alt="" width="52" height="52"><div><h3>Minecraft</h3><p>Mundo individual o servidor, y último progreso logrado.</p></div></article>
+        <article class="spot game reveal" style="--d:120ms" data-game="r-e-p-o"><img alt="" width="52" height="52"><div><h3>R.E.P.O.</h3><p>Sala, camión, tienda o nivel en curso, y niveles hechos.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ LECTURE D'ÉCRAN -->
+  <section class="section" id="arc">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow"><b>03</b> Lectura de pantalla</p>
+        <h2 class="chrome">Incluso cuando el juego no dice nada</h2>
+        <p class="sub">ARC Raiders casi no comparte nada con Discord. Así que CTG lee unas pequeñas zonas de tu pantalla, como una captura, para saber exactamente por dónde vas.</p>
+        <ul class="ticks">
+          <li><b>El tiempo restante real</b> de la incursión, leído en el temporizador</li>
+          <li><b>El mapa</b> y su condición</li>
+          <li><b>Equipo gratuito o propio</b>, detectado en el inventario</li>
+          <li><b>La escuadra</b>: solo, dúo o trío</li>
+          <li><b>La búsqueda</b>, la carga y el resumen de la incursión</li>
+        </ul>
+        <p class="fine">Solo cuando el juego está en primer plano, no se graba nada y se desactiva en Ajustes.</p>
+      </div>
+      <div class="arc-demo reveal" style="--d:120ms">
+        <div class="screen" aria-hidden="true">
+          <div class="scanline"></div>
+          <div class="hud hud-map">Puerto espacial<small>Alto el fuego</small></div>
+          <div class="hud hud-timer" id="hud-timer">24:18</div>
+          <div class="hud hud-squad"><i></i><i></i></div>
+          <div class="hud hud-kit">EQUIPO PROPIO</div>
+          <span class="zone z1" data-l="temporizador"></span>
+          <span class="zone z2" data-l="mapa"></span>
+          <span class="zone z3" data-l="escuadra"></span>
+          <span class="zone z4" data-l="equipo"></span>
+        </div>
+        <div class="moments" role="tablist" aria-label="Momentos de una incursión">
+          <button type="button" role="tab" data-arc="0">En Speranza</button>
+          <button type="button" role="tab" data-arc="1">Búsqueda</button>
+          <button type="button" role="tab" data-arc="2">Carga</button>
+          <button type="button" role="tab" data-arc="3" aria-selected="true">En incursión</button>
+          <button type="button" role="tab" data-arc="4">Regreso</button>
+        </div>
+        <div class="dc-activity dc-standalone" id="arc-card" aria-live="polite">
+          <p class="dc-label">Jugando a</p>
+          <div class="dc-row">
+            <div class="dc-art"><img class="big" data-icon="arcraiders" alt="" width="84" height="84"><i class="dc-small"></i></div>
+            <div class="dc-lines">
+              <strong>ARC Raiders</strong>
+              <span data-role="l1">En incursión · Puerto espacial</span>
+              <span data-role="l2">Equipo propio · En dúo · Alto el fuego</span>
+              <span class="dc-time" data-role="time"></span>
+            </div>
+          </div>
+          <p class="dc-hover" data-role="hover"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ PERSONNALISER -->
+  <section class="section section-alt" id="perso">
+    <div class="wrap split split-rev">
+      <div class="style-demo reveal">
+        <div class="styles" role="radiogroup" aria-label="Estilo del estado">
+          <button type="button" role="radio" aria-checked="true" data-style="full"><b>Completo</b><span>Todo el detalle</span></button>
+          <button type="button" role="radio" aria-checked="false" data-style="simple"><b>Simple</b><span>Una línea, una imagen</span></button>
+          <button type="button" role="radio" aria-checked="false" data-style="discreet"><b>Discreto</b><span>Solo «En juego»</span></button>
+          <button type="button" role="radio" aria-checked="false" data-style="hidden"><b>Oculto</b><span>Nada en Discord</span></button>
+          <button type="button" role="radio" aria-checked="false" data-style="custom"><b>Personalizado</b><span>Tus propios textos</span></button>
+        </div>
+        <div class="dc-activity dc-standalone" id="style-card" aria-live="polite">
+          <p class="dc-label">Jugando a</p>
+          <div class="dc-row">
+            <div class="dc-art"><img class="big" data-icon="lol" alt="" width="84" height="84"><i class="dc-small"></i></div>
+            <div class="dc-lines">
+              <strong>League of Legends</strong>
+              <span data-role="l1">Clasificatoria Solo/Dúo · Ahri</span>
+              <span data-role="l2">Bronce II · 45 LP · 7/2/9</span>
+              <span class="dc-time" data-role="time"></span>
+            </div>
+          </div>
+        </div>
+        <p class="hidden-msg" id="hidden-msg" hidden>Oculto: tus amigos no ven nada durante este momento.</p>
+      </div>
+      <div class="reveal" style="--d:120ms">
+        <p class="eyebrow"><b>04</b> Personalizar</p>
+        <h2 class="chrome">Tú eliges lo que se muestra</h2>
+        <p class="sub">Para cada juego y cada momento (sala, cola, partida…), elige un estilo listo o escribe tus propios textos con variables que se rellenan solas.</p>
+        <div class="vars">
+          <code>{rang}</code><code>{champion}</code><code>{skin}</code><code>{kda}</code><code>{agent}</code><code>{carte}</code><code>{kit}</code><code>{escouade}</code><code>{temps_restant}</code>
+        </div>
+        <p class="fine">¿No estás jugando? El <b>estado personal</b> muestra lo que quieras incluso sin jugar. Y «Ocultar mi estado» lo pausa todo con un clic.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ CTG+ -->
+  <section class="section section-alt" id="premium">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><b>+</b> CTG+</p>
+          <h2 class="chrome">Tus botones, tu estado</h2>
+        </div>
+        <p class="sub">CTG sigue siendo gratis, con todos los juegos y todos los estilos. CTG+ añade una sola cosa: los botones bajo tu estado.</p>
+      </div>
+      <div class="plans">
+        <article class="spot plan reveal">
+          <h3>Gratis</h3>
+          <p class="plan-price">0&nbsp;€</p>
+          <ul>
+            <li>Más de 1000 juegos, todos los momentos</li>
+            <li>Estilos y textos personalizados</li>
+            <li>Lectura de pantalla, estado personal</li>
+            <li>Un botón «Obtener CTG» bajo tu estado</li>
+          </ul>
+        </article>
+        <article class="spot plan plan-plus reveal" style="--d:80ms">
+          <h3>CTG+</h3>
+          <p class="plan-price">De por vida, un solo pago</p>
+          <ul>
+            <li>Todo lo gratuito</li>
+            <li>Hasta 2 botones tuyos (Twitch, YouTube, servidor de Discord…)</li>
+            <li>O ningún botón</li>
+            <li>Botones distintos para cada juego</li>
+            <li>Sin suscripción</li>
+          </ul>
+          <p class="fine"><b>Próximamente.</b> El pago llegará pronto a la app (página CTG+). El precio exacto se mostrará entonces, impuestos incluidos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ VIE PRIVÉE -->
+  <section class="section" id="vie-privee">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><b>05</b> Privacidad</p>
+          <h2 class="chrome">Todo pasa en tu PC</h2>
+        </div>
+      </div>
+      <div class="cards4">
+        <article class="spot pcard reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+          <h3>Cuenta opcional</h3>
+          <p>Tu estado solo va a Discord. La cuenta, opcional, solo guarda tu nombre, tu ID de Discord y lo que decidas compartir, nunca el detalle de tus partidas.</p>
+        </article>
+        <article class="spot pcard reveal" style="--d:60ms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <h3>Lectura de pantalla con límites</h3>
+          <p>Solo para juegos que no comparten nada, solo cuando están en primer plano. Nada sale de tu PC.</p>
+        </article>
+        <article class="spot pcard reveal" style="--d:120ms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+          <h3>No toca los juegos</h3>
+          <p>Nada inyectado, ningún archivo de juego modificado: CTG lee lo que los juegos ya escriben o comparten.</p>
+        </article>
+        <article class="spot pcard reveal" style="--d:180ms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+          <h3>Pausa con un clic</h3>
+          <p>«Ocultar mi estado» en el menú del icono, o un interruptor por juego. Las opciones en línea están desactivadas por defecto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ NOUVEAUTÉS -->
+  <section class="section section-alt" id="nouveautes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><b>3.3</b> Novedades</p>
+          <h2 class="chrome">Qué cambia en la versión 3.3</h2>
+        </div>
+      </div>
+      <div class="cards4">
+        <article class="spot pcard reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M12 9h6M12 13h4"></path></svg>
+          <h3>Nueva interfaz</h3>
+          <p>El inicio muestra lo que ven tus amigos, el menú tiene tus juegos a mano con un filtro y tu perfil aparece abajo.</p>
+        </article>
+        <article class="spot pcard reveal" style="--d:60ms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"></path><path d="M16 5l3.5-1 2.5 15-3.5 1z"></path></svg>
+          <h3>Una biblioteca de verdad</h3>
+          <p>Los <span data-count="total">1051</span> juegos en una página, con búsqueda y filtros: certificados, varios momentos, tus juegos.</p>
+        </article>
+        <article class="spot pcard reveal" style="--d:120ms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+          <h3>Ajustes en cada juego</h3>
+          <p>KDA, CS, rango: la información del estilo «Completo» se ajusta en la página de LoL, VALORANT o Fortnite, por separado.</p>
+        </article>
+        <article class="spot pcard reveal" style="--d:180ms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+          <h3>Actualizaciones automáticas</h3>
+          <p>CTG se actualiza solo cuando no juegas. Cada versión está firmada y se comprueba antes de instalarse.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ TÉLÉCHARGER -->
+  <section class="section download" id="telecharger">
+    <svg class="orbit-bg" viewBox="0 0 1200 500" aria-hidden="true">
+      <g transform="rotate(-10 600 250)" fill="none" stroke="#8B5CF6">
+        <ellipse cx="600" cy="250" rx="560" ry="170" stroke-opacity=".10" stroke-width="2"/>
+        <ellipse cx="600" cy="250" rx="470" ry="130" stroke-opacity=".06"/>
+      </g>
+    </svg>
+    <div class="wrap download-in reveal">
+      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="" width="320" height="162">
+      <h2 class="chrome">Listo en un minuto</h2>
+      <ol class="install">
+        <li><b>Descarga CTG</b> y ábrelo. Su icono aparece junto al reloj.</li>
+        <li><b>Marca «Iniciar con Windows»</b> para que CTG se conecte a Discord antes que tus juegos.</li>
+        <li><b>Lanza un juego.</b> Tu estado se actualiza solo. Haz clic en el icono para personalizarlo.</li>
+      </ol>
+      <a class="btn btn-lg" href="../downloads/CTG.exe" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"></path></svg>
+        Descargar CTG para Windows
+      </a>
+      <p class="small profile-count" id="profile-count" hidden></p>
+      <p class="small mono">Versión 3.5.0 · 1,6 MB · Windows 10 y 11 · runtime .NET 10</p>
+      <div class="small mono sha"><span>Huella SHA-256</span> <code>78ABB2D1088A6E208FE2D7EE1B8AD22B9FDFC51676732A2F4ACDA91E974A40E9</code></div>
+      <p class="small">Windows propone instalar el runtime .NET 10 en el primer inicio. La app aún no está firmada: si Windows muestra una advertencia, haz clic en «Más información» y luego en «Ejecutar de todas formas».</p>
+    </div>
+  </section>
+
+  <!-- ============================================ FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap-narrow">
+      <div class="reveal">
+        <p class="eyebrow"><b>06</b> Preguntas</p>
+        <h2 class="chrome" style="margin-bottom:36px">FAQ</h2>
+      </div>
+      <div class="reveal">
+        <details>
+          <summary>¿Qué es CTG+?</summary>
+          <p>Una opción de pago para poner tus propios botones bajo tu estado, o ninguno. Un solo pago, de por vida, sin suscripción. El pago pasa por Polar, que se encarga de la factura y los impuestos; CTG nunca ve tu tarjeta. CTG+ va ligado a tu cuenta de Discord: te sigue a otro PC.</p>
+        </details>
+        <details>
+          <summary>¿Mis amigos tienen que instalar CTG?</summary>
+          <p>No. Ven tu estado directamente en Discord, como cualquier estado de juego.</p>
+        </details>
+        <details>
+          <summary>Discord muestra el estado oficial del juego, no el de CTG</summary>
+          <p>Suele venir de una cuenta vinculada a Discord (Xbox, PlayStation, Epic Games…) o del juego abierto antes que CTG. La <a href="guide.html">guía de visualización</a> muestra cada ajuste paso a paso.</p>
+        </details>
+        <details>
+          <summary>Mi juego no se reconoce</summary>
+          <p>Búscalo en la app y haz clic en «Lo estoy jugando ahora», o asocia su programa de una vez por todas. La <a href="jeux.html">lista de juegos</a> dice lo que CTG muestra para cada uno.</p>
+        </details>
+        <details>
+          <summary>¿Me arriesgo a algo en mis juegos?</summary>
+          <p>CTG no modifica ningún juego ni inyecta nada. Lee la información que los juegos ya comparten en tu PC y, para algunos juegos, pequeñas zonas de la pantalla, como un programa de grabación. Ningún editor lo ha validado oficialmente.</p>
+        </details>
+        <details>
+          <summary>¿Qué significa la insignia «Certificado»?</summary>
+          <p>El seguimiento detallado de este juego se ha comprobado en partidas reales. Los demás seguimientos detallados se programan a partir de la documentación y los archivos del juego, y pasan a «Certificado» una vez probados.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesito?</summary>
+          <p>Windows 10 u 11, la app de Discord para ordenador (no la versión de navegador) y el runtime .NET 10, que Windows propone instalar en el primer inicio.</p>
+        </details>
+        <details>
+          <summary>¿Ralentiza mis juegos?</summary>
+          <p>CTG se queda en segundo plano y solo hace pequeñas comprobaciones regulares. La lectura de pantalla solo lee unas zonas, solo cuando el juego está delante, y se puede desactivar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="110" height="56">
+        <p>Constant Tracking Games. Siempre en juego, siempre al día.</p>
+      </div>
+      <div><h4>Producto</h4><ul><li><a href="index.html#comment">Funcionamiento</a></li><li><a href="index.html#perso">Personalizar</a></li><li><a href="index.html#telecharger">Descargar</a></li></ul></div>
+      <div><h4>Juegos</h4><ul><li><a href="jeux.html">Lista de juegos</a></li><li><a href="jeux.html#niveaux">Niveles de seguimiento</a></li><li><a href="jeux.html#certification">Certificación</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="guide.html">Mostrar el estado CTG</a></li><li><a href="index.html#faq">Preguntas frecuentes</a></li><li><a href="index.html#vie-privee">Privacidad</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CTG</span>
+      <span class="foot-legal"><a href="legal.html#mentions">Aviso legal</a> · <a href="legal.html#cgv">Condiciones de venta</a> · <a href="legal.html#confidentialite">Privacidad</a></span>
+      <span>CTG no está afiliado a Discord ni a los editores de los juegos citados. Los nombres e iconos de los juegos pertenecen a sus propietarios.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../data/home.js"></script>
+<script src="../data/i18n-es.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

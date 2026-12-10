@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CTG · Show the CTG status on Discord</title>
+<meta name="description" content="Discord shows the official status of Epic Games, Xbox or the game instead of CTG's? All the tips, step by step, with animations.">
+<meta name="theme-color" content="#050605">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/ctg-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Copie embarquée dans l'appli : pas de liens vers le reste du site. */
+  .in-app .nav, .in-app .menu-btn, .in-app .top .btn, .in-app .foot-grid > div:not(.foot-brand) { display: none !important; }
+  .in-app .brand { pointer-events: none; }
+
+  .tips { display: grid; gap: 18px; padding-bottom: 40px; }
+  .tipcard { display: grid; grid-template-columns: 1fr 400px; gap: 32px; align-items: center; padding: 30px; }
+  .tipcard h2 { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 26px; margin-bottom: 12px; }
+  .tipcard h2 .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #13200C; border: 1px solid #22311A; color: var(--green); font: 500 14px var(--mono); font-style: normal; flex-shrink: 0; }
+  .tipcard p, .tipcard li { color: var(--muted); }
+  .tipcard p + p { margin-top: 10px; }
+  .tipcard ul { padding-left: 20px; margin: 10px 0 0; display: grid; gap: 6px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .toc a { color: var(--muted); text-decoration: none; font-size: 13.5px; padding: 7px 13px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); transition: color .2s, border-color .2s; }
+  .toc a:hover { color: var(--text); border-color: var(--green); }
+  @media (max-width: 900px) { .tipcard { grid-template-columns: 1fr; } }
+
+  /* ----- maquettes animées (style « appli de chat », pas de vraies captures) ----- */
+  .mock { position: relative; height: 250px; border-radius: 12px; background: #313338; overflow: hidden; border: 1px solid #000; box-shadow: 0 20px 50px rgba(0, 0, 0, .55); font-size: 13px; }
+  .mock .side { position: absolute; left: 0; top: 0; bottom: 0; width: 128px; background: #2B2D31; padding: 12px 8px; }
+  .mock .side div { height: 24px; border-radius: 5px; margin-bottom: 6px; padding: 0 8px; color: #B5BAC1; line-height: 24px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock .side .hl { animation: hl 6s infinite; }
+  .mock .content { position: absolute; left: 140px; right: 12px; top: 14px; }
+  .mock .content h4 { margin: 0 0 10px; font-size: 14px; color: #F2F3F5; }
+  .mock .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #2B2D31; border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; color: #DBDEE1; }
+  .sw { width: 34px; height: 20px; border-radius: 20px; background: #80848E; position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .sw.on { background: #23A55A; } .sw.on::after { left: 17px; }
+  .sw.turnoff { animation: swbg 6s infinite; } .sw.turnoff::after { animation: swknob 6s infinite; }
+  .sw.turnon { animation: swbg2 6s infinite; } .sw.turnon::after { animation: swknob2 6s infinite; }
+  .cursor { position: absolute; width: 18px; height: 18px; z-index: 5; animation: cur 6s infinite; }
+  .cursor::before { content: ""; position: absolute; border-left: 9px solid #fff; border-right: 9px solid transparent; border-bottom: 14px solid transparent; transform: rotate(-20deg) skewX(10deg); filter: drop-shadow(0 1px 2px #000); }
+  .click { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--green); opacity: 0; animation: clk 6s infinite; z-index: 4; }
+  @keyframes hl { 0%, 25% { background: transparent; color: #B5BAC1; } 30%, 100% { background: #404249; color: #fff; } }
+  @keyframes swbg { 0%, 62% { background: #23A55A; } 66%, 100% { background: #80848E; } }
+  @keyframes swknob { 0%, 62% { left: 17px; } 66%, 100% { left: 3px; } }
+  @keyframes swbg2 { 0%, 62% { background: #80848E; } 66%, 100% { background: #23A55A; } }
+  @keyframes swknob2 { 0%, 62% { left: 3px; } 66%, 100% { left: 17px; } }
+  @keyframes clk { 0%, 24% { opacity: 0; transform: scale(.4); } 26% { opacity: 1; transform: scale(.6); } 32% { opacity: 0; transform: scale(1.3); } 56% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(.6); } 66%, 100% { opacity: 0; transform: scale(1.3); } }
+  @keyframes cur { 0% { left: var(--x1); top: var(--y1); } 22%, 30% { left: var(--x2); top: var(--y2); } 55%, 66% { left: var(--x3); top: var(--y3); } 100% { left: var(--x3); top: var(--y3); } }
+  .pane { position: absolute; inset: 0; padding: 16px; }
+  .card { background: #1E1F22; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .card .t { font-size: 11px; font-weight: 700; color: #B5BAC1; text-transform: uppercase; margin-bottom: 8px; }
+  .act { display: flex; gap: 10px; align-items: center; }
+  .act .img { width: 52px; height: 52px; border-radius: 8px; background: linear-gradient(135deg, #3D4048, #22252A); flex: none; }
+  .act .img.ctg { background: #1A2A10 url(../assets/ctg-mark.svg) center/34px no-repeat; }
+  .act b { color: #F2F3F5; display: block; }
+  .act span { color: #B5BAC1; display: block; font-size: 12px; }
+  .fade-a { animation: fa 6s infinite; } .fade-b { opacity: 0; animation: fb 6s infinite; }
+  @keyframes fa { 0%, 45% { opacity: 1; } 52%, 100% { opacity: 0; } }
+  @keyframes fb { 0%, 45% { opacity: 0; } 52%, 100% { opacity: 1; } }
+  .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #2B2D31; margin: 3px 4px 3px 0; color: #DBDEE1; font-size: 12px; }
+  .timeline { display: flex; gap: 10px; margin-top: 4px; }
+  .tl { flex: 1; background: #2B2D31; border-radius: 8px; padding: 10px; text-align: center; color: #DBDEE1; opacity: .25; border: 1px solid transparent; }
+  .tl:nth-child(1) { animation: t1 6s infinite; } .tl:nth-child(2) { animation: t2 6s infinite; } .tl:nth-child(3) { animation: t3 6s infinite; }
+  @keyframes t1 { 0%, 30% { opacity: 1; border-color: var(--green); } 34%, 100% { opacity: .35; } }
+  @keyframes t2 { 0%, 32% { opacity: .25; } 36%, 64% { opacity: 1; border-color: var(--green); } 68%, 100% { opacity: .35; } }
+  @keyframes t3 { 0%, 64% { opacity: .25; } 68%, 100% { opacity: 1; border-color: var(--green); } }
+</style>
+<link rel="alternate" hreflang="fr" href="../guide.html">
+<link rel="alternate" hreflang="en" href="guide.html">
+<link rel="alternate" hreflang="es" href="../es/guide.html">
+<link rel="alternate" hreflang="de" href="../de/guide.html">
+<link rel="alternate" hreflang="pt" href="../pt/guide.html">
+</head>
+<body>
+
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="CTG, home">
+      <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="96" height="49">
+    </a>
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a href="index.html#comment">How it works</a>
+      <a href="jeux.html">Games</a>
+      <a href="index.html#arc">Screen reading</a>
+      <a href="index.html#perso">Customize</a>
+      <a href="guide.html" aria-current="page">Discord help</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../guide.html" hreflang="fr" lang="fr">Français</a><a href="guide.html" aria-current="true" hreflang="en" lang="en">English</a><a href="../es/guide.html" hreflang="es" lang="es">Español</a><a href="../de/guide.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/guide.html" hreflang="pt" lang="pt">Português</a></div></details>
+    <button class="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <a class="btn btn-sm" href="index.html#telecharger">Download</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Discord <b>help</b></p>
+      <h1 class="chrome" data-words>Show the <em>CTG</em> status on Discord</h1>
+      <p class="sub">Sometimes Discord shows an "official" status instead of CTG's: the one from a linked account (Xbox, PlayStation, Epic Games…), the one the game sends itself, or Discord's plain detection. Here are all the tips, one by one.</p>
+      <p class="small" style="margin-top:12px">The images are animated mock-ups: the menus in your Discord may have slightly different names depending on its version.</p>
+      <nav class="toc" aria-label="Tips">
+        <a href="#partage">1. Activity sharing</a>
+        <a href="#connexions">2. Linked accounts</a>
+        <a href="#ordre">3. CTG before the game</a>
+        <a href="#jeux">4. Detected games</a>
+        <a href="#appli">5. Discord app</a>
+        <a href="#autres">6. Other cases</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap tips">
+    <section class="spot tipcard reveal" id="partage">
+      <div>
+        <h2><span class="n">01</span>Keep activity sharing on</h2>
+        <p>Without this setting, <b>nothing</b> shows up, neither the official status nor CTG's.</p>
+        <p>In Discord: <span class="path">User Settings → Activity Privacy</span>, then turn on <b>"Share my activity"</b>.</p>
+        <div class="note">Tip: there's also a per-server setting. Right-click the server → Privacy Settings → Activity Privacy.</div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="side"><div>My Account</div><div class="hl">Activity Privacy</div><div>Connections</div><div>Registered Games</div></div>
+        <div class="content">
+          <h4>Activity Privacy</h4>
+          <div class="row">Share my activity <span class="sw turnon"></span></div>
+          <div class="row">Share detected activity <span class="sw on"></span></div>
+        </div>
+        <div class="cursor" style="--x1:250px;--y1:210px;--x2:60px;--y2:46px;--x3:350px;--y3:52px"></div>
+        <div class="click" style="left:50px;top:36px"></div>
+      </div>
+    </section>
+
+    <section class="spot tipcard reveal" id="connexions">
+      <div>
+        <h2><span class="n">02</span>Turn off linked accounts' status</h2>
+        <p>If your Discord is linked to <b>Xbox, PlayStation, Epic Games, Battle.net, Riot</b>, etc., that account can show its own, very basic status instead of ours.</p>
+        <p><span class="path">User Settings → Connections</span>, then for each account, turn off <b>"Display … as your status"</b>. You can leave "Display on profile" on: it only shows your username.</p>
+        <div class="note">Tip: Spotify can also show ahead of your game in the member list. To see your game, turn off "Display Spotify as your status".</div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="side"><div>My Account</div><div>Activity Privacy</div><div class="hl">Connections</div><div>Registered Games</div></div>
+        <div class="content">
+          <h4>Xbox · YourName</h4>
+          <div class="row">Display on profile <span class="sw on"></span></div>
+          <div class="row">Display Xbox as your status <span class="sw turnoff"></span></div>
+          <h4 style="margin-top:12px">Epic Games · YourName</h4>
+          <div class="row">Display as your status <span class="sw turnoff"></span></div>
+        </div>
+        <div class="cursor" style="--x1:250px;--y1:220px;--x2:60px;--y2:76px;--x3:350px;--y3:118px"></div>
+        <div class="click" style="left:50px;top:66px"></div>
+      </div>
+    </section>
+
+    <section class="spot tipcard reveal" id="ordre">
+      <div>
+        <h2><span class="n">03</span>Start CTG before the game</h2>
+        <p>Some games send their own status to Discord (Fortnite, ARC Raiders…). Discord keeps the one from the <b>first</b> program connected. If CTG is there before the game, its status is the one shown.</p>
+        <p>In CTG: <span class="path">Settings → Start with Windows</span>. CTG starts by itself and connects to Discord before your games.</p>
+        <div class="note">Tip: if the game was already running before CTG, close the game and start it again. The CTG status will take over.</div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="pane">
+          <div class="card"><div class="t">Startup order</div>
+            <div class="timeline"><div class="tl">Windows</div><div class="tl">CTG<br><small>connected</small></div><div class="tl">The game</div></div>
+          </div>
+          <div class="card" style="position:relative;height:90px">
+            <div class="t">What your friends see</div>
+            <div class="act fade-a" style="position:absolute;left:12px;top:32px"><div class="img"></div><div><b>The game</b><span>Official status, few details</span></div></div>
+            <div class="act fade-b" style="position:absolute;left:12px;top:32px"><div class="img ctg"></div><div><b>The game</b><span>In a raid · Spaceport · 24:18 left</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spot tipcard reveal" id="jeux">
+      <div>
+        <h2><span class="n">04</span>Games detected by Discord</h2>
+        <p>Discord also detects games by itself and shows "Playing …" without details. When CTG sends its status, it normally replaces that line. If you only see the plain "Playing":</p>
+        <ul>
+          <li>check that the bottom left of CTG says <b>"Discord connected"</b>;</li>
+          <li>check that the game is <b>enabled</b> in CTG (switch on its page) and that pause is off;</li>
+          <li>in <span class="path">Settings → Registered Games</span>, leave the game's display on.</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="pane">
+          <div class="card" style="position:relative;height:104px">
+            <div class="t">Playing</div>
+            <div class="act fade-a" style="position:absolute;left:12px;top:34px"><div class="img"></div><div><b>Game name</b><span>for 12 min</span></div></div>
+            <div class="act fade-b" style="position:absolute;left:12px;top:34px"><div class="img ctg"></div><div><b>Game name</b><span>Competitive · Mirage · 8 – 5</span><span>Round 14 · 17/9/4</span></div></div>
+          </div>
+          <div class="card"><div class="t">In CTG</div><span class="chip">● Discord connected</span><span class="chip">Game enabled</span><span class="chip">Pause: off</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spot tipcard reveal" id="appli">
+      <div>
+        <h2><span class="n">05</span>Use the Discord desktop app</h2>
+        <p>The detailed status goes through the Discord app installed on the PC. Discord in a browser can't receive it. Your friends, though, see it everywhere: PC, phone, browser.</p>
+        <p>If you have several Discords open (Discord, PTB, Canary), CTG connects to the first one found: keep just one.</p>
+      </div>
+      <div class="mock" aria-hidden="true"><div class="pane">
+        <div class="card"><div class="t">Receives the status</div><span class="chip">Discord for Windows</span></div>
+        <div class="card"><div class="t">Doesn't receive the status</div><span class="chip">Discord in the browser</span><span class="chip">Several Discords open</span></div>
+        <div class="card"><div class="t">Your friends see it on</div><span class="chip">PC</span><span class="chip">Phone</span><span class="chip">Browser</span></div>
+      </div></div>
+    </section>
+
+    <section class="spot tipcard reveal" id="autres">
+      <div>
+        <h2><span class="n">06</span>Other cases</h2>
+        <ul>
+          <li><b>Invisible mode</b>: Discord hides all your activity. Switch to online, idle or do not disturb.</li>
+          <li><b>Discord custom status</b> (the line under your name): it stays shown, the CTG status appears in your profile.</li>
+          <li><b>Game not recognized</b>: in CTG, game page → "I'm playing it now" or "Link an open program".</li>
+          <li><b>Status without playing</b>: CTG → Home → Custom status.</li>
+          <li><b>Games that already have their own status</b> (osu!, SCP, Resonite, Warframe…): CTG lets them be, on purpose.</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true"><div class="pane">
+        <div class="card"><div class="t">Your Discord status</div><span class="chip">Online: yes</span><span class="chip">Idle: yes</span><span class="chip">Do not disturb: yes</span><span class="chip" style="opacity:.5">Invisible: no</span></div>
+        <div class="card" style="position:relative;height:88px"><div class="t">Profile</div>
+          <div class="act" style="position:absolute;left:12px;top:32px"><div class="img ctg"></div><div><b>Custom status</b><span>Write whatever you want, even without playing</span></div></div>
+        </div>
+      </div></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../assets/ctg-logo.png" srcset="../assets/ctg-logo.png 1x, ../assets/ctg-logo@2x.png 2x" alt="CTG" width="110" height="56">
+        <p>Constant Tracking Games. Always in game, always up to date.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="index.html#comment">How it works</a></li><li><a href="index.html#perso">Customize</a></li><li><a href="index.html#telecharger">Download</a></li></ul></div>
+      <div><h4>Games</h4><ul><li><a href="jeux.html">Games list</a></li><li><a href="jeux.html#niveaux">Tracking levels</a></li><li><a href="jeux.html#certification">Certification</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="guide.html">Show the CTG status</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#vie-privee">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CTG</span>
+      <span class="foot-legal"><a href="legal.html#mentions">Legal notice</a> · <a href="legal.html#cgv">Terms of sale</a> · <a href="legal.html#confidentialite">Privacy</a></span>
+      <span>CTG is not affiliated with Discord or with the publishers of the games mentioned.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../data/i18n-en.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>
